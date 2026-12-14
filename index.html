@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IronStreak">
+<meta name="theme-color" content="#0A0E14">
+<meta name="description" content="10 minutes a day. Kettlebell and dumbbell workouts with streaks and progress tracking.">
+<title>IronStreak · 10-Min Daily Training</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">IRON<b>STREAK</b></div>
+    <div class="pill" id="topStreak">🔥 0</div>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section class="view active" id="view-today">
+      <div class="hero">
+        <div class="hero-num" id="streakNum">0</div>
+        <div class="hero-label">DAY STREAK</div>
+        <div class="hero-msg" id="motto"></div>
+      </div>
+
+      <div class="week" id="week"></div>
+
+      <div class="card">
+        <div class="kicker" id="todayStatus">TODAY'S SESSION</div>
+        <h2 id="wName"></h2>
+        <p class="sub">10 minutes · 2 rounds · 5 moves · 40s on / 20s off</p>
+        <ol class="moves" id="wMoves"></ol>
+        <button class="btn primary" id="startBtn">START 10-MIN WORKOUT</button>
+        <button class="btn ghost" id="swapBtn"></button>
+      </div>
+
+      <div class="card tip">
+        <div class="kicker">THE PLAN</div>
+        <p>Short and daily beats long and rare. Ten minutes of swings and curls every day, plus a protein-rich diet with less sugar, is how belly fat comes off. Never miss twice.</p>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="view" id="view-progress">
+      <div class="stats">
+        <div class="stat"><b id="sCur">0</b><span>Current streak</span></div>
+        <div class="stat"><b id="sBest">0</b><span>Best streak</span></div>
+        <div class="stat"><b id="sTotal">0</b><span>Workouts done</span></div>
+        <div class="stat"><b id="sMin">0</b><span>Minutes moved</span></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">LAST 35 DAYS</div>
+        <div class="heat" id="heat"></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">BADGES</div>
+        <div class="badges" id="badges"></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">DATA</div>
+        <p class="sub">Progress is saved on this device. Export a backup now and then.</p>
+        <div class="row">
+          <button class="btn ghost" id="exportBtn">Export backup</button>
+          <button class="btn ghost" id="importBtn">Import backup</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <button class="btn danger" id="eraseBtn">Erase all data</button>
+      </div>
+    </section>
+
+    <!-- BODY -->
+    <section class="view" id="view-body">
+      <div class="card">
+        <div class="kicker">LOG TODAY'S NUMBERS</div>
+        <form id="bodyForm" class="form">
+          <label>Weight (kg)
+            <input id="inWeight" type="number" step="0.1" inputmode="decimal" placeholder="68.0">
+          </label>
+          <label>Waist (cm) · measure at belly button
+            <input id="inWaist" type="number" step="0.5" inputmode="decimal" placeholder="90">
+          </label>
+          <button class="btn primary" type="submit">SAVE</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="kicker">WAIST TREND</div>
+        <div class="chart-wrap"><svg id="chart" viewBox="0 0 320 160"></svg></div>
+        <div class="sub" id="waistSummary"></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">HISTORY</div>
+        <ul class="list" id="bodyList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-view="today" class="active">Today</button>
+    <button data-view="progress">Progress</button>
+    <button data-view="body">Body</button>
+  </nav>
+</div>
+
+<!-- LIVE WORKOUT -->
+<div class="session" id="session" hidden>
+  <div class="s-top">
+    <div id="sCounter">Round 1/2</div>
+    <button class="icon" id="muteBtn" aria-label="Toggle sound">🔊</button>
+  </div>
+  <div class="segs" id="segs"></div>
+  <div class="ring-wrap">
+    <svg viewBox="0 0 220 220">
+      <circle class="track" cx="110" cy="110" r="96"/>
+      <circle class="bar" id="ring" cx="110" cy="110" r="96" transform="rotate(-90 110 110)"/>
+    </svg>
+    <div class="ring-text">
+      <div class="phase" id="sPhase">WORK</div>
+      <div class="secs" id="sSecs">40</div>
+    </div>
+  </div>
+  <div class="s-ex">
+    <h2 id="sName"></h2>
+    <p id="sCue"></p>
+    <div class="next" id="sNext"></div>
+  </div>
+  <div class="s-btns">
+    <button class="btn ghost" id="stopBtn">Stop</button>
+    <button class="btn ghost" id="skipBtn">Skip</button>
+    <button class="btn primary" id="pauseBtn">Pause</button>
+  </div>
+</div>
+
+<!-- DONE -->
+<div class="done" id="done" hidden>
+  <div class="done-badge">✓</div>
+  <h1>WORKOUT DONE</h1>
+  <p id="doneMsg"></p>
+  <div class="hero-num" id="doneStreak">1</div>
+  <div class="hero-label">DAY STREAK</div>
+  <br>
+  <button class="btn primary" id="doneClose">KEEP IT GOING</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# IronStreak
+
+A 10-minute daily training app for a kettlebell and two dumbbells. Built for belly fat loss, full-body muscle, and a daily habit. No accounts, no backend. Progress is stored on your device.
+
+**Live app:** https://a7madm.github.io/ironstreak/
+
+## What it does
+
+- **Daily 10-minute workout**: 5 moves × 2 rounds, 40 seconds on / 20 seconds off, with a live timer, beep cues, and a screen that stays awake.
+- **Two alternating sessions**: A (Power & Arms) and B (Legs & Core). The app picks the next one automatically. You can switch manually.
+- **Streaks**: current streak, best streak, and a 7-day strip. A day counts once you finish a full session. Missing one day resets the streak.
+- **Progress**: total workouts, minutes moved, a 35-day heatmap, and badges.
+- **Body log**: weight and waist, with a waist trend chart.
+- **Backup**: export and import your data as JSON.
+- **Works offline** once loaded, and installs to your iPhone or iPad home screen.
+
+## Install on iPhone / iPad
+
+1. Open the live link in **Safari** (it must be Safari, not Chrome, for this step).
+2. Tap the **Share** button, then **Add to Home Screen**.
+3. Launch **IronStreak** from the home screen. It opens full screen.
+
+## The workouts
+
+**A · Power & Arms**
+
+| # | Move | Load | Targets |
+|---|------|------|---------|
+| 1 | Kettlebell swing | 8 kg | Belly, hips, cardio |
+| 2 | Dumbbell bicep curl | 2 × 4 kg | Biceps |
+| 3 | Overhead triceps extension | 4 kg | Triceps |
+| 4 | Mountain climbers | Bodyweight | Belly, cardio |
+| 5 | Calf raises | 2 × 4 kg | Calves, feet |
+
+**B · Legs & Core**
+
+| # | Move | Load | Targets |
+|---|------|------|---------|
+| 1 | Goblet squat | 8 kg | Legs, glutes |
+| 2 | One-arm kettlebell row | 8 kg | Back, biceps |
+| 3 | Reverse lunges | 2 × 4 kg | Legs, balance |
+| 4 | Triceps kickback | 4 kg | Triceps |
+| 5 | Bicycle crunches | Bodyweight | Belly, obliques |
+
+Progression: once both rounds feel easy for two weeks, slow the lowering phase to 3 seconds, or add a third round.
+
+## Develop locally
+
+No build step. Serve the folder with any static server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Deploy
+
+Pushed to `main`. GitHub Pages serves the repo root.
+
+## Privacy
+
+Everything stays in your browser's local storage on your device. Nothing is sent anywhere. Safari may clear website data for sites you haven't opened in a while, so export a backup now and then (Progress → Export backup).
