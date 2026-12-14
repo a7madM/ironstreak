@@ -140,7 +140,8 @@
     $('#wMoves').innerHTML = w.items.map((e, i) =>
       `<li><span class="n">${i + 1}</span><svg class="demo" data-demo="${e.name}" viewBox="-20 0 240 200" aria-hidden="true"></svg><div><b>${e.name}</b><small>${e.load} · ${e.tag}</small>` +
       `<details><summary>How to do it</summary><ol class="steps">${(IronDemo.info(e.name) || { steps: [] }).steps.map(s => `<li>${s}</li>`).join('')}</ol>` +
-      `<p class="avoid">Avoid: ${(IronDemo.info(e.name) || { avoid: '' }).avoid}</p></details></div></li>`
+      `<p class="avoid">Avoid: ${(IronDemo.info(e.name) || { avoid: '' }).avoid}</p></details>` +
+      `<a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.name + ' proper form tutorial')}" target="_blank" rel="noopener">▶ Watch a form guide on YouTube</a></div></li>`
     ).join('');
     $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 10 MIN' : 'START 10-MIN WORKOUT';
     $('#swapBtn').textContent = `Switch to ${other} · ${WORKOUTS[other].name}`;

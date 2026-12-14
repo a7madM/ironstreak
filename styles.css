@@ -173,6 +173,7 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .moves details{margin-top:8px}
 .moves summary{cursor:pointer;color:var(--lime);font-weight:800;font-size:13px}
 .moves details .steps{font-size:14px}
+.yt{display:inline-block;margin-top:8px;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;text-decoration:none}
 .safety p{margin:0;opacity:.9;line-height:1.5;font-size:15px}
 
 /* Exercise demos */
