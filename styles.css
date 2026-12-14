@@ -33,7 +33,7 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 }
 .hero-num{
   font-size:96px;font-weight:900;line-height:1;font-style:italic;
-  color:#fff;text-shadow:0 0 28px rgba(255,122,26,.55);
+  color:#fff;
 }
 .hero-label{letter-spacing:4px;font-weight:800;color:var(--orange);font-size:13px;margin-top:4px}
 .hero-msg{margin-top:12px;font-size:16px;line-height:1.4;opacity:.92}
@@ -41,7 +41,7 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
 .day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:700}
 .day i{width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line)}
-.day.done i{background:var(--lime);border-color:var(--lime);box-shadow:0 0 14px rgba(198,255,61,.35)}
+.day.done i{background:var(--lime);border-color:var(--lime)}
 .day.today span{color:var(--text)}
 .day.today i{outline:2px solid var(--text);outline-offset:2px}
 
@@ -57,7 +57,7 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
   font-family:inherit;cursor:pointer;margin-bottom:10px;
 }
 .btn:active{transform:scale(.98)}
-.btn.primary{background:var(--lime);color:#0A0E14;box-shadow:0 8px 24px rgba(198,255,61,.25)}
+.btn.primary{background:var(--lime);color:#0A0E14;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.danger{background:transparent;color:#ff6b6b;border:1px solid #4a2430;margin-bottom:0}
 .btn:last-child{margin-bottom:0}
@@ -158,7 +158,7 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 }
 .done-badge{
   width:110px;height:110px;border-radius:50%;background:var(--lime);color:#0A0E14;font-size:60px;font-weight:900;
-  display:grid;place-items:center;margin-bottom:16px;box-shadow:0 0 60px rgba(198,255,61,.5);
+  display:grid;place-items:center;margin-bottom:16px;box-shadow:0 12px 32px rgba(0,0,0,.45);
 }
 .done h1{font-style:italic;font-weight:900;font-size:34px;margin:0 0 8px}
 .done p{color:var(--muted);max-width:320px;margin:0 0 20px;line-height:1.4}
