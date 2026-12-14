@@ -138,7 +138,7 @@
     $('#todayStatus').textContent = s.doneToday ? '✓ DONE TODAY · BONUS ROUND?' : "TODAY'S SESSION";
     $('#wName').textContent = `${key} · ${w.name}`;
     $('#wMoves').innerHTML = w.items.map((e, i) =>
-      `<li><span class="n">${i + 1}</span><div><b>${e.name}</b><small>${e.load} · ${e.tag}</small></div></li>`
+      `<li><span class="n">${i + 1}</span><svg class="demo" data-demo="${e.name}" viewBox="-20 0 240 200" aria-hidden="true"></svg><div><b>${e.name}</b><small>${e.load} · ${e.tag}</small></div></li>`
     ).join('');
     $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 10 MIN' : 'START 10-MIN WORKOUT';
     $('#swapBtn').textContent = `Switch to ${other} · ${WORKOUTS[other].name}`;
@@ -274,6 +274,8 @@
   }
 
   function renderStepText(st) {
+    // Show the move being done, or the upcoming move during rest.
+    $('#sDemo').dataset.demo = (st.kind === 'work' ? st.ex : st.next).name;
     const total = WORKOUTS[S.key].items.length;
     $('#session').classList.toggle('rest', st.kind === 'rest');
     $('#sCounter').textContent = `ROUND ${st.r}/${ROUNDS} · MOVE ${st.i + 1}/${total}`;
