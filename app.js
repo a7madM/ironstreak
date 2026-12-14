@@ -138,7 +138,9 @@
     $('#todayStatus').textContent = s.doneToday ? '✓ DONE TODAY · BONUS ROUND?' : "TODAY'S SESSION";
     $('#wName').textContent = `${key} · ${w.name}`;
     $('#wMoves').innerHTML = w.items.map((e, i) =>
-      `<li><span class="n">${i + 1}</span><svg class="demo" data-demo="${e.name}" viewBox="-20 0 240 200" aria-hidden="true"></svg><div><b>${e.name}</b><small>${e.load} · ${e.tag}</small></div></li>`
+      `<li><span class="n">${i + 1}</span><svg class="demo" data-demo="${e.name}" viewBox="-20 0 240 200" aria-hidden="true"></svg><div><b>${e.name}</b><small>${e.load} · ${e.tag}</small>` +
+      `<details><summary>How to do it</summary><ol class="steps">${(IronDemo.info(e.name) || { steps: [] }).steps.map(s => `<li>${s}</li>`).join('')}</ol>` +
+      `<p class="avoid">Avoid: ${(IronDemo.info(e.name) || { avoid: '' }).avoid}</p></details></div></li>`
     ).join('');
     $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 10 MIN' : 'START 10-MIN WORKOUT';
     $('#swapBtn').textContent = `Switch to ${other} · ${WORKOUTS[other].name}`;
@@ -284,14 +286,20 @@
     });
     const nx = S.steps[S.idx + 1];
     if (st.kind === 'work') {
+      const info = IronDemo.info(st.ex.name) || { steps: [], avoid: '' };
       $('#sPhase').textContent = 'WORK';
       $('#sName').textContent = st.ex.name;
-      $('#sCue').textContent = st.ex.cue;
+      $('#sSteps').innerHTML = info.steps.map(s => `<li>${s}</li>`).join('');
+      $('#sSteps').hidden = false;
+      $('#sAvoid').textContent = info.avoid ? `Avoid: ${info.avoid}` : '';
       $('#sNext').textContent = nx ? (nx.kind === 'work' ? `Up next: ${nx.ex.name}` : 'Rest next') : 'Last move. Finish strong!';
     } else {
       $('#sPhase').textContent = 'REST';
       $('#sName').textContent = 'Breathe. Shake it out.';
-      $('#sCue').textContent = `Get ready: ${st.next.cue}`;
+      $('#sSteps').innerHTML = '';
+      $('#sSteps').hidden = true;
+      const nInfo = IronDemo.info(st.next.name) || { steps: [], avoid: '' };
+      $('#sAvoid').textContent = nInfo.steps[0] ? `Get ready: ${nInfo.steps[0]}` : '';
       $('#sNext').textContent = `Up next: ${st.next.name}`;
     }
   }

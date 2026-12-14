@@ -164,9 +164,28 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .done p{color:var(--muted);max-width:320px;margin:0 0 20px;line-height:1.4}
 .done .btn{max-width:340px}
 
+/* Written steps and common mistakes */
+.steps{margin:8px 0 0;padding-left:20px;color:var(--text);font-size:15px;line-height:1.45}
+.steps li{margin-bottom:6px}
+.s-ex .steps{text-align:left;max-width:360px;margin:12px auto 0}
+.avoid{margin:10px 0 0;color:#ffb36b;font-size:14px;line-height:1.4;font-weight:700}
+.s-ex .avoid{max-width:360px;margin:10px auto 0;text-align:left}
+.moves details{margin-top:8px}
+.moves summary{cursor:pointer;color:var(--lime);font-weight:800;font-size:13px}
+.moves details .steps{font-size:14px}
+.safety p{margin:0;opacity:.9;line-height:1.5;font-size:15px}
+
 /* Exercise demos */
 .demo{display:block;flex:none;width:68px;height:56px;background:var(--card2);border-radius:12px;border:1px solid var(--line)}
 .demo.big{display:block;width:min(52vw,190px);height:auto;aspect-ratio:240/200;margin:4px auto 0;background:none;border:0}
+
+@media (max-height:780px){
+  .ring-wrap{width:min(40vw,190px)}
+  .demo.big{width:min(38vw,150px)}
+  .secs{font-size:72px}
+  .s-ex{min-height:0}
+  .s-ex h2{font-size:24px}
+}
 
 .toast{
   position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
