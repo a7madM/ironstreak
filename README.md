@@ -1,14 +1,14 @@
 # IronStreak
 
-A 10-minute daily training app for a kettlebell and two dumbbells. Built for belly fat loss, full-body muscle, and a daily habit. No accounts, no backend. Progress is stored on your device.
+A 5-minute daily training app for a kettlebell and two dumbbells. Built for belly fat loss, full-body muscle, and a daily habit. No accounts, no backend. Progress is stored on your device.
 
 **Live app:** https://a7madm.github.io/ironstreak/
 
 ## What it does
 
-- **Daily 10-minute workout**: 5 moves × 2 rounds, 40 seconds on / 20 seconds off, with a live timer, beep cues, and a screen that stays awake.
-- **Two alternating sessions**: A (Power & Arms) and B (Legs & Core). The app picks the next one automatically. You can switch manually.
-- **Streaks**: current streak, best streak, and a 7-day strip. A day counts once you finish a full session. Missing one day resets the streak.
+- **Daily 5-minute workout**: 5 moves, 1 round, 40 seconds on / 20 seconds off, with a live timer, beep cues, step-by-step instructions, and a screen that stays awake.
+- **Same workout every day**: one full-body circuit, so every session is the same and progress is easy to judge.
+- **Streaks**: current streak, best streak, and a 7-day strip. A day counts once you finish the full workout. Missing one day resets the streak.
 - **Progress**: total workouts, minutes moved, a 35-day heatmap, and badges.
 - **Body log**: weight and waist, with a waist trend chart.
 - **Backup**: export and import your data as JSON.
@@ -16,33 +16,27 @@ A 10-minute daily training app for a kettlebell and two dumbbells. Built for bel
 
 ## Install on iPhone / iPad
 
-1. Open the live link in **Safari** (it must be Safari, not Chrome, for this step).
+1. Open the live link in **Safari** (not Chrome, for this step).
 2. Tap the **Share** button, then **Add to Home Screen**.
 3. Launch **IronStreak** from the home screen. It opens full screen.
 
-## The workouts
-
-**A · Power & Arms**
+## The daily workout
 
 | # | Move | Load | Targets |
 |---|------|------|---------|
 | 1 | Kettlebell swing | 8 kg | Belly, hips, cardio |
-| 2 | Dumbbell bicep curl | 2 × 4 kg | Biceps |
-| 3 | Overhead triceps extension | 4 kg | Triceps |
-| 4 | Mountain climbers | Bodyweight | Belly, cardio |
-| 5 | Calf raises | 2 × 4 kg | Calves, feet |
+| 2 | Goblet squat | 8 kg | Legs, glutes |
+| 3 | Dumbbell bicep curl | 2 × 4 kg | Biceps |
+| 4 | Overhead triceps extension | 4 kg | Triceps |
+| 5 | Mountain climbers | Bodyweight | Belly, cardio |
 
-**B · Legs & Core**
+Each move has numbered steps, a common mistake to avoid, an animated figure, and a link to a form guide on YouTube.
 
-| # | Move | Load | Targets |
-|---|------|------|---------|
-| 1 | Goblet squat | 8 kg | Legs, glutes |
-| 2 | One-arm kettlebell row | 8 kg | Back, biceps |
-| 3 | Reverse lunges | 2 × 4 kg | Legs, balance |
-| 4 | Triceps kickback | 4 kg | Triceps |
-| 5 | Bicycle crunches | Bodyweight | Belly, obliques |
+Progression: once the 5 minutes feel easy for two weeks, slow the lowering phase to 3 seconds, or add a second round.
 
-Progression: once both rounds feel easy for two weeks, slow the lowering phase to 3 seconds, or add a third round.
+## Safety
+
+Warm up for about 1 minute first. Keep your back flat and the weight controlled. Stop if you feel sharp or joint pain. If your form breaks, use a lighter bell or slow down.
 
 ## Develop locally
 

@@ -5,35 +5,23 @@
   const KEY = 'ironstreak.v1';
   const WORK = 40;      // seconds on
   const REST = 20;      // seconds off
-  const ROUNDS = 2;     // 2 rounds x 5 moves = 10 blocks ≈ 10 min
   const RING_R = 96;
   const RING_C = 2 * Math.PI * RING_R;
 
-  const WORKOUTS = {
-    A: {
-      name: 'Power & Arms',
-      items: [
-        { name: 'Kettlebell Swing', load: '8 kg kettlebell', tag: 'Belly · hips', cue: 'Hinge at the hips and snap them forward. Arms just float. Back flat, squeeze glutes.' },
-        { name: 'Dumbbell Bicep Curl', load: '2 × 4 kg', tag: 'Biceps', cue: 'Elbows pinned to your sides. Curl up, lower slowly over two seconds.' },
-        { name: 'Overhead Triceps Extension', load: '1 × 4 kg, both hands', tag: 'Triceps', cue: 'Dumbbell overhead, elbows close to your ears. Lower behind your head, then press up.' },
-        { name: 'Mountain Climbers', load: 'Bodyweight', tag: 'Belly · cardio', cue: 'Plank position, hands under shoulders. Drive knees to chest fast. Keep hips low, belly tight.' },
-        { name: 'Calf Raises', load: '2 × 4 kg', tag: 'Calves · feet', cue: 'Rise onto the balls of your feet, pause one second at the top, lower slowly.' }
-      ]
-    },
-    B: {
-      name: 'Legs & Core',
-      items: [
-        { name: 'Goblet Squat', load: '8 kg kettlebell at chest', tag: 'Legs · glutes', cue: 'Sit hips down between your heels. Chest tall, knees track over toes.' },
-        { name: 'One-Arm Kettlebell Row', load: '8 kg kettlebell', tag: 'Back · biceps', cue: 'Hinge forward and row the bell to your hip. Switch arms halfway through.' },
-        { name: 'Reverse Lunges', load: '2 × 4 kg', tag: 'Legs · balance', cue: 'Step back, lower the back knee toward the floor, push through the front heel. Alternate legs.' },
-        { name: 'Triceps Kickback', load: '1 × 4 kg', tag: 'Triceps', cue: 'Hinge forward, elbow pinned high. Straighten the arm fully and squeeze.' },
-        { name: 'Bicycle Crunches', load: 'Bodyweight', tag: 'Belly · obliques', cue: 'Elbow to opposite knee, slow and controlled. Lower back stays on the floor.' }
-      ]
-    }
+  // One fixed daily workout: 1 round, 5 moves ≈ 5 minutes (5×40s work + 4×20s rest).
+  const DAILY = {
+    name: 'Full Body Circuit',
+    items: [
+      { name: 'Kettlebell Swing', load: '8 kg kettlebell', tag: 'Belly · hips · cardio' },
+      { name: 'Goblet Squat', load: '8 kg kettlebell at chest', tag: 'Legs · glutes' },
+      { name: 'Dumbbell Bicep Curl', load: '2 × 4 kg', tag: 'Biceps' },
+      { name: 'Overhead Triceps Extension', load: '1 × 4 kg, both hands', tag: 'Triceps' },
+      { name: 'Mountain Climbers', load: 'Bodyweight', tag: 'Belly · cardio' }
+    ]
   };
 
   const MOTTOS = [
-    'Ten minutes. That is all it takes to show up today.',
+    'Five minutes. That is all it takes to show up today.',
     'Your future self is watching. Don\'t keep them waiting.',
     'Swing the bell, own the day.',
     'Consistency beats intensity. Every single day.',
@@ -61,10 +49,10 @@
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
       if (d && Array.isArray(d.sessions)) {
-        return { sessions: d.sessions, body: Array.isArray(d.body) ? d.body : [], override: d.override || null };
+        return { sessions: d.sessions, body: Array.isArray(d.body) ? d.body : [] };
       }
     } catch (e) { /* corrupt or unavailable: start fresh */ }
-    return { sessions: [], body: [], override: null };
+    return { sessions: [], body: [] };
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { toast('Storage is full or blocked'); }
@@ -111,19 +99,9 @@
     return { days, cur, best, total: data.sessions.length, minutes, doneToday: days.has(today) };
   }
 
-  function nextKey() {
-    if (data.override) return data.override;
-    const last = data.sessions[data.sessions.length - 1];
-    return last && last.workout === 'A' ? 'B' : 'A';
-  }
-
   // ---------- Rendering ----------
   function renderToday() {
     const s = stats();
-    const key = nextKey();
-    const w = WORKOUTS[key];
-    const other = key === 'A' ? 'B' : 'A';
-
     $('#topStreak').textContent = `🔥 ${s.cur}`;
     $('#streakNum').textContent = s.cur;
     $('#motto').textContent = MOTTOS[dayOfYear() % MOTTOS.length];
@@ -136,16 +114,20 @@
     }).join('');
 
     $('#todayStatus').textContent = s.doneToday ? '✓ DONE TODAY · BONUS ROUND?' : "TODAY'S SESSION";
-    $('#wName').textContent = `${key} · ${w.name}`;
-    $('#wMoves').innerHTML = w.items.map((e, i) =>
-      `<li><span class="n">${i + 1}</span><svg class="demo" data-demo="${e.name}" viewBox="-20 0 240 200" aria-hidden="true"></svg><div><b>${e.name}</b><small>${e.load} · ${e.tag}</small>` +
-      `<details><summary>How to do it</summary><ol class="steps">${(IronDemo.info(e.name) || { steps: [] }).steps.map(s => `<li>${s}</li>`).join('')}</ol>` +
-      `<p class="avoid">Avoid: ${(IronDemo.info(e.name) || { avoid: '' }).avoid}</p></details>` +
-      `<a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.name + ' proper form tutorial')}" target="_blank" rel="noopener">▶ Watch a form guide on YouTube</a></div></li>`
-    ).join('');
-    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 10 MIN' : 'START 10-MIN WORKOUT';
-    $('#swapBtn').textContent = `Switch to ${other} · ${WORKOUTS[other].name}`;
-    $('#swapBtn').dataset.to = other;
+    $('#wName').textContent = DAILY.name;
+    $('#wMoves').innerHTML = DAILY.items.map((e, i) => {
+      const info = IronDemo.info(e.name) || { steps: [], avoid: '' };
+      const steps = info.steps.map(x => `<li>${x}</li>`).join('');
+      const q = encodeURIComponent(e.name + ' proper form tutorial');
+      return `<li><span class="n">${i + 1}</span>` +
+        `<svg class="demo" data-demo="${e.name}" viewBox="-20 0 240 200" aria-hidden="true"></svg>` +
+        `<div><b>${e.name}</b><small>${e.load} · ${e.tag}</small>` +
+        `<details><summary>How to do it</summary><ol class="steps">${steps}</ol>` +
+        `<p class="avoid">Avoid: ${info.avoid}</p></details>` +
+        `<a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Watch a form guide on YouTube</a>` +
+        `</div></li>`;
+    }).join('');
+    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 5 MIN' : 'START 5-MIN WORKOUT';
   }
 
   function renderProgress() {
@@ -213,19 +195,16 @@
   function renderAll() { renderToday(); renderProgress(); renderBody(); }
 
   // ---------- Workout session ----------
-  function buildSteps(key) {
-    const items = WORKOUTS[key].items;
+  // 5 work steps with a rest between each: 5×40s + 4×20s = 4 min 40 s.
+  function buildSteps() {
+    const items = DAILY.items;
     const steps = [];
-    for (let r = 1; r <= ROUNDS; r++) {
-      items.forEach((ex, i) => {
-        steps.push({ kind: 'work', ex, i, r, dur: WORK });
-        const last = r === ROUNDS && i === items.length - 1;
-        if (!last) {
-          const nextEx = i + 1 < items.length ? items[i + 1] : items[0];
-          steps.push({ kind: 'rest', ex, next: nextEx, i, r, dur: REST });
-        }
-      });
-    }
+    items.forEach((ex, i) => {
+      steps.push({ kind: 'work', ex, i, dur: WORK });
+      if (i < items.length - 1) {
+        steps.push({ kind: 'rest', ex, next: items[i + 1], i, dur: REST });
+      }
+    });
     return steps;
   }
 
@@ -255,8 +234,7 @@
   }
 
   function startSession() {
-    const key = nextKey();
-    S = { key, steps: buildSteps(key), idx: 0, started: Date.now(), paused: false, left: 0, endAt: 0, lastBeep: null, timer: null };
+    S = { steps: buildSteps(), idx: 0, started: Date.now(), paused: false, left: 0, endAt: 0, lastBeep: null, timer: null };
     $('#segs').innerHTML = S.steps.map(() => '<i></i>').join('');
     $('#pauseBtn').textContent = 'Pause';
     $('#session').hidden = false;
@@ -279,9 +257,9 @@
   function renderStepText(st) {
     // Show the move being done, or the upcoming move during rest.
     $('#sDemo').dataset.demo = (st.kind === 'work' ? st.ex : st.next).name;
-    const total = WORKOUTS[S.key].items.length;
+    const total = DAILY.items.length;
     $('#session').classList.toggle('rest', st.kind === 'rest');
-    $('#sCounter').textContent = `ROUND ${st.r}/${ROUNDS} · MOVE ${st.i + 1}/${total}`;
+    $('#sCounter').textContent = `MOVE ${st.kind === 'work' ? st.i + 1 : st.i + 2}/${total}`;
     $$('#segs i').forEach((el, i) => {
       el.className = i < S.idx ? 'done' : (i === S.idx ? 'now' : '');
     });
@@ -293,7 +271,7 @@
       $('#sSteps').innerHTML = info.steps.map(s => `<li>${s}</li>`).join('');
       $('#sSteps').hidden = false;
       $('#sAvoid').textContent = info.avoid ? `Avoid: ${info.avoid}` : '';
-      $('#sNext').textContent = nx ? (nx.kind === 'work' ? `Up next: ${nx.ex.name}` : 'Rest next') : 'Last move. Finish strong!';
+      $('#sNext').textContent = nx ? `Up next: ${nx.kind === 'work' ? nx.ex.name : 'rest'}` : 'Last move. Finish strong!';
     } else {
       $('#sPhase').textContent = 'REST';
       $('#sName').textContent = 'Breathe. Shake it out.';
@@ -348,14 +326,13 @@
     S = null;
     $('#session').hidden = true;
     releaseAwake();
-    toast('Not counted. Finish a full session to keep your streak.');
+    toast('Not counted. Finish the full session to keep your streak.');
   }
 
   function finish() {
     clearInterval(S.timer);
     const mins = Math.round((Date.now() - S.started) / 6000) / 10;
-    data.sessions.push({ id: Date.now(), date: dayKey(), workout: S.key, minutes: Math.max(0.1, mins) });
-    data.override = null;
+    data.sessions.push({ id: Date.now(), date: dayKey(), workout: 'DAILY', minutes: Math.max(0.1, mins) });
     save();
     tone(988, 0.25, 0.25);
     setTimeout(() => tone(1319, 0.35, 0.25), 220);
@@ -392,11 +369,6 @@
   }));
 
   $('#startBtn').addEventListener('click', startSession);
-  $('#swapBtn').addEventListener('click', () => {
-    data.override = $('#swapBtn').dataset.to;
-    save();
-    renderToday();
-  });
   $('#pauseBtn').addEventListener('click', togglePause);
   $('#skipBtn').addEventListener('click', () => { if (S) advance(); });
   $('#stopBtn').addEventListener('click', stopSession);
@@ -468,7 +440,7 @@
 
   $('#eraseBtn').addEventListener('click', () => {
     if (!confirm('Erase all workouts and body data on this device?')) return;
-    data = { sessions: [], body: [], override: null };
+    data = { sessions: [], body: [] };
     save();
     renderAll();
     toast('All data erased');
