@@ -125,6 +125,7 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 /* LIVE WORKOUT */
 .session{
   position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   background:radial-gradient(circle at 50% 28%,#17222f,var(--bg) 70%);
   padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 18px);
 }
@@ -134,7 +135,7 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .segs i{height:6px;border-radius:3px;background:var(--card2)}
 .segs i.done{background:var(--lime)}
 .segs i.now{background:var(--orange)}
-.ring-wrap{position:relative;width:min(52vw,230px);aspect-ratio:1;margin:12px auto 0}
+.ring-wrap{position:relative;flex:none;width:min(30vh,200px);aspect-ratio:1;margin:8px auto 0}
 .ring-wrap svg{width:100%;height:100%}
 .track{fill:none;stroke:var(--card2);stroke-width:14}
 .bar{fill:none;stroke:var(--lime);stroke-width:14;stroke-linecap:round;transition:stroke .3s}
@@ -143,11 +144,11 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .phase{font-weight:900;letter-spacing:4px;color:var(--lime);font-size:14px}
 .secs{font-size:96px;font-weight:900;font-style:italic;line-height:1;font-variant-numeric:tabular-nums}
-.s-ex{text-align:center;margin-top:14px;min-height:150px}
-.s-ex h2{font-size:30px}
+.s-ex{text-align:center;margin-top:8px;flex:none}
+.s-ex h2{font-size:26px;margin-bottom:4px}
 .s-ex p{color:var(--muted);margin:0 0 8px;font-size:16px;line-height:1.45}
 .next{color:var(--orange);font-weight:800;font-size:14px}
-.s-btns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:auto}
+.s-btns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:auto;position:sticky;bottom:0;padding-top:10px;background:linear-gradient(to bottom,rgba(10,14,20,0),var(--bg) 14px)}
 .s-btns .btn{margin:0}
 
 /* DONE */
@@ -178,14 +179,11 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 
 /* Exercise demos */
 .demo{display:block;flex:none;width:68px;height:56px;background:var(--card2);border-radius:12px;border:1px solid var(--line)}
-.demo.big{display:block;width:min(52vw,190px);height:auto;aspect-ratio:240/200;margin:4px auto 0;background:none;border:0}
+.demo.big{display:block;flex:none;width:min(26vh,170px);height:auto;aspect-ratio:240/200;margin:6px auto 0;background:none;border:0}
 
-@media (max-height:780px){
-  .ring-wrap{width:min(40vw,190px)}
-  .demo.big{width:min(38vw,150px)}
-  .secs{font-size:72px}
-  .s-ex{min-height:0}
-  .s-ex h2{font-size:24px}
+@media (max-height:700px){
+  .secs{font-size:64px}
+  .s-ex .steps{font-size:13px}
 }
 
 .toast{
