@@ -43,6 +43,7 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .day i{width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line)}
 .day.done i{background:var(--lime);border-color:var(--lime)}
 .day.today span{color:var(--text)}
+.day.future i{opacity:.35}
 .day.today i{outline:2px solid var(--text);outline-offset:2px}
 
 .moves{list-style:none;padding:0;margin:0 0 16px}

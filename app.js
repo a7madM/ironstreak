@@ -107,9 +107,11 @@
     $('#motto').textContent = MOTTOS[dayOfYear() % MOTTOS.length];
 
     const today = dayKey();
-    $('#week').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(i => {
-      const k = addDays(today, -i);
-      const cls = ['day', s.days.has(k) ? 'done' : '', i === 0 ? 'today' : ''].join(' ').trim();
+    // Week strip: Monday → Sunday of the current week.
+    const monday = addDays(today, -((new Date().getDay() + 6) % 7));
+    $('#week').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => {
+      const k = addDays(monday, i);
+      const cls = ['day', s.days.has(k) ? 'done' : '', k === today ? 'today' : '', k > today ? 'future' : ''].join(' ').trim();
       return `<div class="${cls}"><span>${weekdayOf(k)}</span><i></i></div>`;
     }).join('');
 

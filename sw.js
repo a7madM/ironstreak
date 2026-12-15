@@ -1,5 +1,5 @@
 // Network-first with offline fallback: always fresh when online, works offline once visited.
-const CACHE = 'ironstreak-v6';
+const CACHE = 'ironstreak-v7';
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'demos.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
