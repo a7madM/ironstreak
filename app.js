@@ -228,7 +228,17 @@
   }
 
   async function keepAwake() {
-    try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch (e) { /* optional */ }
+    if (!('wakeLock' in navigator)) {
+      toast('Your browser cannot keep the screen on. Set Auto-Lock to Never while training.');
+      return;
+    }
+    try {
+      wake = await navigator.wakeLock.request('screen');
+      // iOS releases the lock when the app is backgrounded or the screen is locked; re-acquire on return.
+      wake.addEventListener('release', () => { wake = null; });
+    } catch (e) {
+      toast('Could not keep the screen on. Set Auto-Lock to Never while training.');
+    }
   }
   function releaseAwake() {
     try { if (wake) wake.release(); } catch (e) { /* ignore */ }
@@ -236,6 +246,10 @@
   }
 
   function startSession() {
+    // Bell on for every workout: a saved mute must not silence the start and timeout bells.
+    muted = false;
+    localStorage.setItem('ironstreak.muted', '0');
+    $('#muteBtn').textContent = '🔊';
     S = { steps: buildSteps(), idx: 0, started: Date.now(), paused: false, left: 0, endAt: 0, lastBeep: null, timer: null };
     $('#segs').innerHTML = S.steps.map(() => '<i></i>').join('');
     $('#pauseBtn').textContent = 'Pause';
