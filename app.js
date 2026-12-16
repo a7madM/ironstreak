@@ -5,12 +5,14 @@
   const KEY = 'ironstreak.v1';
   const WORK = 40;      // seconds on
   const REST = 20;      // seconds off
+  const WARMUP = 90;    // seconds of warm-up before the moves
   const RING_R = 96;
   const RING_C = 2 * Math.PI * RING_R;
 
-  // One fixed daily workout: 1 round, 5 moves ≈ 5 minutes (5×40s work + 4×20s rest).
+  // One fixed daily workout: 1 round, 5 moves ≈ 6 minutes (5×40s work + 4×20s rest).
   const DAILY = {
     name: 'Full Body Circuit',
+    warmup: { name: 'Jumping Jacks', load: '90 seconds', tag: 'Warm-up' },
     items: [
       { name: 'Kettlebell Swing', load: '8 kg kettlebell', tag: 'Belly · hips · cardio' },
       { name: 'Goblet Squat', load: '8 kg kettlebell at chest', tag: 'Legs · glutes' },
@@ -21,7 +23,7 @@
   };
 
   const MOTTOS = [
-    'Five minutes. That is all it takes to show up today.',
+    'Six minutes. That is all it takes to show up today.',
     'Your future self is watching. Don\'t keep them waiting.',
     'Swing the bell, own the day.',
     'Consistency beats intensity. Every single day.',
@@ -117,7 +119,7 @@
 
     $('#todayStatus').textContent = s.doneToday ? '✓ DONE TODAY · BONUS ROUND?' : "TODAY'S SESSION";
     $('#wName').textContent = DAILY.name;
-    $('#wMoves').innerHTML = DAILY.items.map((e, i) => {
+    $('#wMoves').innerHTML = [DAILY.warmup, ...DAILY.items].map((e, i) => {
       const info = IronDemo.info(e.name) || { steps: [], avoid: '' };
       const steps = info.steps.map(x => `<li>${x}</li>`).join('');
       const q = encodeURIComponent(e.name + ' proper form tutorial');
@@ -129,7 +131,7 @@
         `<a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Watch a form guide on YouTube</a>` +
         `</div></li>`;
     }).join('');
-    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 5 MIN' : 'START 5-MIN WORKOUT';
+    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 6 MIN' : 'START 6-MIN WORKOUT';
   }
 
   function renderProgress() {
@@ -200,7 +202,7 @@
   // 5 work steps with a rest between each: 5×40s + 4×20s = 4 min 40 s.
   function buildSteps() {
     const items = DAILY.items;
-    const steps = [];
+    const steps = [{ kind: 'warm', ex: DAILY.warmup, i: -1, dur: WARMUP }];
     items.forEach((ex, i) => {
       steps.push({ kind: 'work', ex, i, dur: WORK });
       if (i < items.length - 1) {
@@ -265,24 +267,25 @@
     S.lastBeep = null;
     S.paused = false;
     $('#pauseBtn').textContent = 'Pause';
-    tone(st.kind === 'work' ? 880 : 440, 0.18, 0.25);
+    tone(st.kind === 'rest' ? 440 : 880, 0.18, 0.25);
     renderStepText(st);
     renderTick(st.dur * 1000);
   }
 
   function renderStepText(st) {
     // Show the move being done, or the upcoming move during rest.
-    $('#sDemo').dataset.demo = (st.kind === 'work' ? st.ex : st.next).name;
+    $('#sDemo').dataset.demo = (st.kind === 'rest' ? st.next : st.ex).name;
     const total = DAILY.items.length;
     $('#session').classList.toggle('rest', st.kind === 'rest');
-    $('#sCounter').textContent = `MOVE ${st.kind === 'work' ? st.i + 1 : st.i + 2}/${total}`;
+    $('#session').classList.toggle('warm', st.kind === 'warm');
+    $('#sCounter').textContent = st.kind === 'warm' ? 'WARM-UP · 90 SEC' : `MOVE ${st.kind === 'work' ? st.i + 1 : st.i + 2}/${total}`;
     $$('#segs i').forEach((el, i) => {
       el.className = i < S.idx ? 'done' : (i === S.idx ? 'now' : '');
     });
     const nx = S.steps[S.idx + 1];
-    if (st.kind === 'work') {
+    if (st.kind !== 'rest') {
       const info = IronDemo.info(st.ex.name) || { steps: [], avoid: '' };
-      $('#sPhase').textContent = 'WORK';
+      $('#sPhase').textContent = st.kind === 'warm' ? 'WARM-UP' : 'WORK';
       $('#sName').textContent = st.ex.name;
       $('#sSteps').innerHTML = info.steps.map(s => `<li>${s}</li>`).join('');
       $('#sSteps').hidden = false;

@@ -7,6 +7,17 @@
   const P = (h, s, el, wr, hp, kn, ft, bk, bf) => ({ h, s, el, wr, hp, kn, ft, bk, bf });
 
   const DEMO = {
+    'Jumping Jacks': {
+      prop: null, hl: ['leg', 'arm'],
+      steps: [
+        'Stand tall with your feet together and arms at your sides.',
+        'Jump your feet wide while raising your arms overhead.',
+        'Jump back to start and repeat at a steady rhythm. Jog on the spot if you prefer.'
+      ],
+      avoid: 'Landing hard on your knees. Go slower if your joints hurt.',
+      A: P([100, 30], [100, 56], [94, 88], [92, 116], [100, 112], [100, 146], [100, 180], [108, 146], [114, 180]),
+      B: P([100, 30], [100, 56], [76, 36], [68, 14], [100, 112], [80, 146], [66, 180], [120, 146], [134, 180])
+    },
     'Kettlebell Swing': {
       prop: 'kb', hl: ['core', 'arm', 'leg'],
       steps: [

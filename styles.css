@@ -141,6 +141,8 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .track{fill:none;stroke:var(--card2);stroke-width:14}
 .bar{fill:none;stroke:var(--lime);stroke-width:14;stroke-linecap:round;transition:stroke .3s}
 .session.rest .bar{stroke:var(--blue)}
+.session.warm .bar{stroke:var(--orange)}
+.session.warm .phase{color:var(--orange)}
 .session.rest .phase{color:var(--blue)}
 .ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .phase{font-weight:900;letter-spacing:4px;color:var(--lime);font-size:14px}

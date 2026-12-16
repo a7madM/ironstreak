@@ -1,7 +1,7 @@
 {
-  "name": "IronStreak · 5-Min Daily Training",
+  "name": "IronStreak · 6-Min Daily Training",
   "short_name": "IronStreak",
-  "description": "5 minutes a day. Kettlebell and dumbbell workout with streaks and progress tracking.",
+  "description": "6 minutes a day. Kettlebell and dumbbell workout with streaks and progress tracking.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
