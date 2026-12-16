@@ -468,6 +468,53 @@
     if (!document.hidden && S && !wake) keepAwake();
   });
 
+  // ---------- Pull to refresh ----------
+  // Home-screen (standalone) iPhone apps have no built-in pull-to-refresh, so pulling down
+  // from the top reloads the app. Data lives in local storage, so nothing is lost.
+  (() => {
+    const ptr = $('#ptr');
+    const LIMIT = 80;
+    let startY = null, pull = 0, refreshing = false;
+
+    const show = d => {
+      const shown = Math.min(d, LIMIT + 20);
+      ptr.style.opacity = String(Math.min(1, d / LIMIT));
+      ptr.style.transform = `translate(-50%, ${shown - 70}px)`;
+      ptr.classList.toggle('ready', d >= LIMIT);
+      ptr.textContent = d >= LIMIT ? 'Release to refresh' : 'Pull to refresh';
+    };
+    const hide = () => {
+      ptr.style.opacity = '0';
+      ptr.style.transform = 'translate(-50%, -70px)';
+      ptr.classList.remove('ready');
+    };
+
+    window.addEventListener('touchstart', e => {
+      startY = (window.scrollY <= 0 && !S && !refreshing) ? e.touches[0].clientY : null;
+      pull = 0;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', e => {
+      if (startY === null) return;
+      pull = Math.max(0, e.touches[0].clientY - startY);
+      if (pull > 0) show(pull);
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      if (startY === null) return;
+      const go = pull >= LIMIT;
+      startY = null;
+      if (go) {
+        refreshing = true;
+        ptr.textContent = 'Refreshing…';
+        ptr.classList.add('ready');
+        setTimeout(() => location.reload(), 200);
+      } else {
+        hide();
+      }
+    }, { passive: true });
+  })();
+
   // ---------- Init ----------
   renderAll();
   if ('serviceWorker' in navigator) {
