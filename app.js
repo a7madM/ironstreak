@@ -384,8 +384,10 @@
 
   $('#bodyForm').addEventListener('submit', e => {
     e.preventDefault();
-    const w = parseFloat($('#inWeight').value);
-    const wa = parseFloat($('#inWaist').value);
+    // Accept decimals with a dot or a comma, e.g. 67.3 or 67,3.
+    const num = v => { const n = parseFloat(String(v).trim().replace(',', '.')); return Number.isFinite(n) && n > 0 ? Math.round(n * 10) / 10 : NaN; };
+    const w = num($('#inWeight').value);
+    const wa = num($('#inWaist').value);
     if (!w && !wa) { toast('Enter a weight or a waist measurement'); return; }
     const date = dayKey();
     let row = data.body.find(r => r.date === date);
