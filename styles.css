@@ -180,6 +180,16 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .yt{display:inline-block;margin-top:8px;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;text-decoration:none}
 .safety p{margin:0;opacity:.9;line-height:1.5;font-size:15px}
 
+/* Food plan */
+.food details{border-bottom:1px solid var(--line);padding:10px 0}
+.food details:last-of-type{border-bottom:0}
+.food summary{font-weight:800;font-size:16px;color:var(--lime);cursor:pointer;padding:4px 0}
+.food ul{margin:8px 0 0;padding-inline-start:20px;line-height:1.55;font-size:15px}
+.food li{margin-bottom:6px}
+.food .plain{margin:0;padding-inline-start:20px;line-height:1.7;font-size:15px}
+.food .plain-p{margin:0;line-height:1.6;font-size:15px}
+.disclaimer{font-size:13px;color:var(--muted);line-height:1.5;margin:4px 4px 14px}
+
 /* Exercise demos */
 .demo{display:block;flex:none;width:68px;height:56px;background:var(--card2);border-radius:12px;border:1px solid var(--line)}
 .demo.big{display:block;flex:none;width:min(26vh,170px);height:auto;aspect-ratio:240/200;margin:6px auto 0;background:none;border:0}
