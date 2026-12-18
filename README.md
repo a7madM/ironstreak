@@ -22,7 +22,7 @@ A 6-minute daily training app for a kettlebell and two dumbbells. Built for bell
 
 ## The daily workout
 
-Start with a 90-second warm-up of jumping jacks (or jogging on the spot), then do the five moves, one round each.
+Start with a 50-second warm-up of jumping jacks (or jogging on the spot), then do the five moves, one round each.
 
 | # | Move | Load | Targets |
 |---|------|------|---------|

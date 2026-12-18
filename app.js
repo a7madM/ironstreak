@@ -5,20 +5,19 @@
   const KEY = 'ironstreak.v1';
   const WORK = 40;      // seconds on
   const REST = 20;      // seconds off
-  const WARMUP = 90;    // seconds of warm-up before the moves
   const RING_R = 96;
   const RING_C = 2 * Math.PI * RING_R;
 
   // One fixed daily workout: 1 round, 5 moves ≈ 6 minutes (5×40s work + 4×20s rest).
   const DAILY = {
     name: 'Full Body Circuit',
-    warmup: { name: 'Jumping Jacks', load: '90 seconds', tag: 'Warm-up' },
+    warmup: { name: 'Jumping Jacks', load: '50 seconds', tag: 'Warm-up', dur: 50 },
     items: [
-      { name: 'Kettlebell Swing', load: '8 kg kettlebell', tag: 'Belly · hips · cardio' },
-      { name: 'Goblet Squat', load: '8 kg kettlebell at chest', tag: 'Legs · glutes' },
-      { name: 'Dumbbell Bicep Curl', load: '2 × 4 kg', tag: 'Biceps' },
-      { name: 'Overhead Triceps Extension', load: '1 × 4 kg, both hands', tag: 'Triceps' },
-      { name: 'Mountain Climbers', load: 'Bodyweight', tag: 'Belly · cardio' }
+      { name: 'Kettlebell Swing', load: '8 kg kettlebell', tag: 'Belly · hips · cardio', dur: 40 },
+      { name: 'Goblet Squat', load: '8 kg kettlebell at chest', tag: 'Legs · glutes', dur: 40 },
+      { name: 'Dumbbell Bicep Curl', load: '2 × 4 kg', tag: 'Biceps', dur: 50 },
+      { name: 'Overhead Triceps Extension', load: '1 × 4 kg, both hands', tag: 'Triceps', dur: 50 },
+      { name: 'Mountain Climbers', load: 'Bodyweight', tag: 'Belly · cardio', dur: 25 }
     ]
   };
 
@@ -125,7 +124,7 @@
       const q = encodeURIComponent(e.name + ' proper form tutorial');
       return `<li><span class="n">${i + 1}</span>` +
         `<svg class="demo" data-demo="${e.name}" viewBox="-20 0 240 200" aria-hidden="true"></svg>` +
-        `<div><b>${e.name}</b><small>${e.load} · ${e.tag}</small>` +
+        `<div><b>${e.name}</b><small>${e.load} · ${e.tag} · ${e.dur} s</small>` +
         `<details><summary>How to do it</summary><ol class="steps">${steps}</ol>` +
         `<p class="avoid">Avoid: ${info.avoid}</p></details>` +
         `<a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Watch a form guide on YouTube</a>` +
@@ -202,9 +201,9 @@
   // 5 work steps with a rest between each: 5×40s + 4×20s = 4 min 40 s.
   function buildSteps() {
     const items = DAILY.items;
-    const steps = [{ kind: 'warm', ex: DAILY.warmup, i: -1, dur: WARMUP }];
+    const steps = [{ kind: 'warm', ex: DAILY.warmup, i: -1, dur: DAILY.warmup.dur }];
     items.forEach((ex, i) => {
-      steps.push({ kind: 'work', ex, i, dur: WORK });
+      steps.push({ kind: 'work', ex, i, dur: ex.dur || WORK });
       if (i < items.length - 1) {
         steps.push({ kind: 'rest', ex, next: items[i + 1], i, dur: REST });
       }
@@ -278,7 +277,7 @@
     const total = DAILY.items.length;
     $('#session').classList.toggle('rest', st.kind === 'rest');
     $('#session').classList.toggle('warm', st.kind === 'warm');
-    $('#sCounter').textContent = st.kind === 'warm' ? 'WARM-UP · 90 SEC' : `MOVE ${st.kind === 'work' ? st.i + 1 : st.i + 2}/${total}`;
+    $('#sCounter').textContent = st.kind === 'warm' ? `WARM-UP · ${DAILY.warmup.dur} SEC` : `MOVE ${st.kind === 'work' ? st.i + 1 : st.i + 2}/${total}`;
     $$('#segs i').forEach((el, i) => {
       el.className = i < S.idx ? 'done' : (i === S.idx ? 'now' : '');
     });
