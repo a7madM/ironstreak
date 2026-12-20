@@ -5,24 +5,27 @@
   const KEY = 'ironstreak.v1';
   const WORK = 40;      // seconds on
   const REST = 20;      // seconds off
+  const READY = 5;      // seconds to get into position before each move
   const RING_R = 96;
   const RING_C = 2 * Math.PI * RING_R;
 
-  // One fixed daily workout: 1 round, 5 moves ≈ 6 minutes (5×40s work + 4×20s rest).
+  // One fixed daily workout: 1 round, 5 moves ≈ 9 minutes (5×40s work + 4×20s rest).
   const DAILY = {
     name: 'Full Body Circuit',
     warmup: { name: 'Jumping Jacks', load: '50 seconds', tag: 'Warm-up', dur: 50 },
     items: [
       { name: 'Kettlebell Swing', load: '8 kg kettlebell', tag: 'Belly · hips · cardio', dur: 40 },
       { name: 'Goblet Squat', load: '8 kg kettlebell at chest', tag: 'Legs · glutes', dur: 40 },
-      { name: 'Dumbbell Bicep Curl', load: '2 × 4 kg', tag: 'Biceps', dur: 50 },
-      { name: 'Overhead Triceps Extension', load: '1 × 4 kg, both hands', tag: 'Triceps', dur: 50 },
+      { name: 'Dumbbell Bicep Curl', load: '2 × 4 kg', tag: 'Biceps', dur: 60 },
+      { name: 'Dumbbell Hammer Curl', load: '2 × 4 kg', tag: 'Hands · forearms · arms', dur: 60 },
+      { name: 'Overhead Triceps Extension', load: '1 × 4 kg, both hands', tag: 'Triceps', dur: 60 },
+      { name: 'Kettlebell Sit-Up', load: '8 kg kettlebell overhead', tag: 'Belly · core', dur: 40 },
       { name: 'Mountain Climbers', load: 'Bodyweight', tag: 'Belly · cardio', dur: 25 }
     ]
   };
 
   const MOTTOS = [
-    'Six minutes. That is all it takes to show up today.',
+    'Nine minutes. That is all it takes to show up today.',
     'Your future self is watching. Don\'t keep them waiting.',
     'Swing the bell, own the day.',
     'Consistency beats intensity. Every single day.',
@@ -130,7 +133,7 @@
         `<a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Watch a form guide on YouTube</a>` +
         `</div></li>`;
     }).join('');
-    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 6 MIN' : 'START 6-MIN WORKOUT';
+    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 6 MIN' : 'START 9-MIN WORKOUT';
   }
 
   function renderProgress() {
@@ -201,8 +204,12 @@
   // 5 work steps with a rest between each: 5×40s + 4×20s = 4 min 40 s.
   function buildSteps() {
     const items = DAILY.items;
-    const steps = [{ kind: 'warm', ex: DAILY.warmup, i: -1, dur: DAILY.warmup.dur }];
+    const steps = [
+      { kind: 'ready', ex: DAILY.warmup, next: DAILY.warmup, dur: READY },
+      { kind: 'warm', ex: DAILY.warmup, i: -1, dur: DAILY.warmup.dur }
+    ];
     items.forEach((ex, i) => {
+      steps.push({ kind: 'ready', ex, next: ex, dur: READY });
       steps.push({ kind: 'work', ex, i, dur: ex.dur || WORK });
       if (i < items.length - 1) {
         steps.push({ kind: 'rest', ex, next: items[i + 1], i, dur: REST });
@@ -277,19 +284,26 @@
     const total = DAILY.items.length;
     $('#session').classList.toggle('rest', st.kind === 'rest');
     $('#session').classList.toggle('warm', st.kind === 'warm');
-    $('#sCounter').textContent = st.kind === 'warm' ? `WARM-UP · ${DAILY.warmup.dur} SEC` : `MOVE ${st.kind === 'work' ? st.i + 1 : st.i + 2}/${total}`;
+    $('#session').classList.toggle('ready', st.kind === 'ready');
+    const moveNo = st.ex === DAILY.warmup ? null : DAILY.items.indexOf(st.ex) + 1;
+    $('#sCounter').textContent =
+      st.kind === 'warm' ? `WARM-UP · ${DAILY.warmup.dur} SEC` :
+      st.kind === 'ready' ? (moveNo === null ? 'GET READY · WARM-UP' : `GET READY · MOVE ${moveNo}/${total}`) :
+      `MOVE ${st.kind === 'work' ? st.i + 1 : st.i + 2}/${total}`;
     $$('#segs i').forEach((el, i) => {
       el.className = i < S.idx ? 'done' : (i === S.idx ? 'now' : '');
     });
     const nx = S.steps[S.idx + 1];
     if (st.kind !== 'rest') {
       const info = IronDemo.info(st.ex.name) || { steps: [], avoid: '' };
-      $('#sPhase').textContent = st.kind === 'warm' ? 'WARM-UP' : 'WORK';
+      $('#sPhase').textContent = st.kind === 'warm' ? 'WARM-UP' : st.kind === 'ready' ? 'GET READY' : 'WORK';
       $('#sName').textContent = st.ex.name;
       $('#sSteps').innerHTML = info.steps.map(s => `<li>${s}</li>`).join('');
       $('#sSteps').hidden = false;
       $('#sAvoid').textContent = info.avoid ? `Avoid: ${info.avoid}` : '';
-      $('#sNext').textContent = nx ? `Up next: ${nx.kind === 'work' ? nx.ex.name : 'rest'}` : 'Last move. Finish strong!';
+      $('#sNext').textContent = st.kind === 'ready'
+        ? `Get into position. Starting in ${READY} seconds.`
+        : nx ? `Up next: ${nx.kind === 'rest' ? 'rest' : nx.ex.name}` : 'Last move. Finish strong!';
     } else {
       $('#sPhase').textContent = 'REST';
       $('#sName').textContent = 'Breathe. Shake it out.';

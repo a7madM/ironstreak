@@ -1,12 +1,12 @@
 # IronStreak
 
-A 6-minute daily training app for a kettlebell and two dumbbells. Built for belly fat loss, full-body muscle, and a daily habit. No accounts, no backend. Progress is stored on your device.
+A 9-minute daily training app for a kettlebell and two dumbbells. Built for belly fat loss, full-body muscle, and a daily habit. No accounts, no backend. Progress is stored on your device.
 
 **Live app:** https://a7madm.github.io/ironstreak/
 
 ## What it does
 
-- **Daily 6-minute workout**: 5 moves, 1 round, 40 seconds on / 20 seconds off, with a live timer, beep cues, step-by-step instructions, and a screen that stays awake.
+- **Daily 9-minute workout**: 5 moves, 1 round, 40 seconds on / 20 seconds off, with a live timer, beep cues, step-by-step instructions, and a screen that stays awake.
 - **Same workout every day**: one full-body circuit, so every session is the same and progress is easy to judge.
 - **Streaks**: current streak, best streak, and a 7-day strip. A day counts once you finish the full workout. Missing one day resets the streak.
 - **Progress**: total workouts, minutes moved, a 35-day heatmap, and badges.
@@ -22,7 +22,7 @@ A 6-minute daily training app for a kettlebell and two dumbbells. Built for bell
 
 ## The daily workout
 
-Start with a 50-second warm-up of jumping jacks (or jogging on the spot), then do the five moves, one round each.
+Start with a 50-second warm-up of jumping jacks (or jogging on the spot), then do the seven moves, one round each. Each move gets a 5-second get-ready countdown first.
 
 | # | Move | Load | Targets |
 |---|------|------|---------|
@@ -30,11 +30,13 @@ Start with a 50-second warm-up of jumping jacks (or jogging on the spot), then d
 | 2 | Goblet squat | 8 kg | Legs, glutes |
 | 3 | Dumbbell bicep curl | 2 × 4 kg | Biceps |
 | 4 | Overhead triceps extension | 4 kg | Triceps |
-| 5 | Mountain climbers | Bodyweight | Belly, cardio |
+| 5 | Dumbbell hammer curl | 2 × 4 kg | Hands, forearms, arms |
+| 6 | Kettlebell sit-up | 8 kg | Belly, core |
+| 7 | Mountain climbers | Bodyweight | Belly, cardio |
 
 Each move has numbered steps, a common mistake to avoid, an animated figure, and a link to a form guide on YouTube.
 
-Progression: once the 6 minutes feel easy for two weeks, slow the lowering phase to 3 seconds, or add a second round.
+Progression: once the 9 minutes feel easy for two weeks, slow the lowering phase to 3 seconds, or add a second round.
 
 ## Safety
 

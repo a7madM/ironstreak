@@ -18,6 +18,28 @@
       A: P([100, 30], [100, 56], [94, 88], [92, 116], [100, 112], [100, 146], [100, 180], [108, 146], [114, 180]),
       B: P([100, 30], [100, 56], [76, 36], [68, 14], [100, 112], [80, 146], [66, 180], [120, 146], [134, 180])
     },
+    'Dumbbell Hammer Curl': {
+      prop: 'db', hl: ['arm'],
+      steps: [
+        'Stand tall, a dumbbell in each hand. Palms face your body (hammer grip).',
+        'Curl up toward your shoulder. Keep your wrist straight, elbow pinned.',
+        'Lower slowly over 2 seconds until your arm is straight.'
+      ],
+      avoid: 'Swinging your body, or bending your wrist as you curl.',
+      A: P([100, 30], [100, 56], [96, 94], [94, 124], [100, 112], [100, 146], [100, 180], [108, 146], [114, 180]),
+      B: P([100, 30], [100, 56], [96, 94], [110, 68], [100, 112], [100, 146], [100, 180], [108, 146], [114, 180])
+    },
+    'Kettlebell Sit-Up': {
+      prop: 'kb', hl: ['core'],
+      steps: [
+        'Lie on your back, knees bent. Hold the kettlebell straight up with both hands.',
+        'Curl your upper body up and reach the bell toward your knees.',
+        'Lower slowly back down with control. Keep the bell over your chest.'
+      ],
+      avoid: 'Pulling on your neck, or swinging the bell to get up.',
+      A: P([46, 164], [64, 170], [70, 130], [74, 92], [108, 172], [124, 140], [150, 178], [146, 174], [184, 176]),
+      B: P([98, 116], [88, 146], [112, 136], [134, 120], [108, 172], [124, 140], [150, 178], [146, 174], [184, 176])
+    },
     'Kettlebell Swing': {
       prop: 'kb', hl: ['core', 'arm', 'leg'],
       steps: [
