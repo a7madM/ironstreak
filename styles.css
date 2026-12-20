@@ -111,9 +111,11 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;font-s
 .form .btn{margin-top:4px}
 
 .chart-wrap{background:var(--card2);border-radius:16px;padding:8px;margin-bottom:10px}
-#chart{width:100%;height:160px;display:block}
-#chart .line{fill:none;stroke:var(--lime);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-#chart circle{fill:var(--orange)}
+#chart,#chartWeight{width:100%;height:160px;display:block}
+#chart .line,#chartWeight .line{fill:none;stroke:var(--lime);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#chart circle,#chartWeight circle{fill:var(--orange)}
+#chartWeight.chart-blue .line{stroke:var(--blue)}
+#chartWeight.chart-blue circle{fill:var(--blue)}
 
 .list{list-style:none;padding:0;margin:0}
 .list li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}

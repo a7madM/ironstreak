@@ -157,34 +157,40 @@
     }).join('');
   }
 
+  // Line chart for one body measurement (waist or weight). Works with decimals.
+  function drawTrend(svgSel, summarySel, entries, key, unit, emptyText) {
+    const svg = $(svgSel);
+    if (!entries.length) {
+      svg.innerHTML = '';
+      $(summarySel).textContent = emptyText;
+      return;
+    }
+    const vals = entries.map(r => r[key]);
+    const min = Math.min(...vals) - 1;
+    const max = Math.max(...vals) + 1;
+    const span = (max - min) || 1;
+    const pts = entries.map((r, i) => {
+      const x = entries.length === 1 ? 160 : 14 + i * (292 / (entries.length - 1));
+      const y = 146 - ((r[key] - min) / span) * 130;
+      return [x, y];
+    });
+    svg.innerHTML =
+      `<polyline class="line" points="${pts.map(p => p.join(',')).join(' ')}"/>` +
+      pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5"/>`).join('');
+    const first = entries[0][key];
+    const last = entries[entries.length - 1][key];
+    const d = Math.round((last - first) * 10) / 10;
+    const arrow = d < 0 ? '↓' : d > 0 ? '↑' : '·';
+    $(summarySel).innerHTML =
+      `Now <b>${last} ${unit}</b> · ${arrow} ${Math.abs(d).toFixed(1)} ${unit} since ${entries[0].date}`;
+  }
+
   function renderBody() {
     const rows = [...data.body].sort((a, b) => a.date.localeCompare(b.date));
-    const waist = rows.filter(r => r.waist);
-    const svg = $('#chart');
-
-    if (!waist.length) {
-      svg.innerHTML = '';
-      $('#waistSummary').textContent = 'Log your waist once a week, same spot, same time, to see the trend.';
-    } else {
-      const vals = waist.map(r => r.waist);
-      const min = Math.min(...vals) - 2;
-      const max = Math.max(...vals) + 2;
-      const span = (max - min) || 1;
-      const pts = waist.map((r, i) => {
-        const x = waist.length === 1 ? 160 : 14 + i * (292 / (waist.length - 1));
-        const y = 146 - ((r.waist - min) / span) * 130;
-        return [x, y];
-      });
-      svg.innerHTML =
-        `<polyline class="line" points="${pts.map(p => p.join(',')).join(' ')}"/>` +
-        pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5"/>`).join('');
-      const first = waist[0].waist;
-      const last = waist[waist.length - 1].waist;
-      const d = last - first;
-      const arrow = d < 0 ? '↓' : d > 0 ? '↑' : '·';
-      $('#waistSummary').innerHTML =
-        `Now <b>${last} cm</b> · ${arrow} ${Math.abs(d).toFixed(1)} cm since ${waist[0].date}`;
-    }
+    drawTrend('#chart', '#waistSummary', rows.filter(r => r.waist), 'waist', 'cm',
+      'Log your waist once a week, same spot, same time, to see the trend.');
+    drawTrend('#chartWeight', '#weightSummary', rows.filter(r => r.weight), 'weight', 'kg',
+      'Log your weight a few times a week to see the trend.');
 
     const list = [...rows].reverse();
     $('#bodyList').innerHTML = list.length
