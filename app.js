@@ -268,6 +268,12 @@
     } catch (e) { /* audio not available */ }
   }
 
+  // Audio session: 'playback' lets workout sounds play when the iPhone's silent switch is on,
+  // so they follow the volume buttons instead of the mode switch. 'auto' restores normal behaviour.
+  function setAudioSession(type) {
+    try { if ('audioSession' in navigator) navigator.audioSession.type = type; } catch (e) { /* not supported */ }
+  }
+
   async function keepAwake() {
     if (!('wakeLock' in navigator)) {
       toast('Your browser cannot keep the screen on. Set Auto-Lock to Never while training.');
@@ -291,6 +297,7 @@
     muted = false;
     localStorage.setItem('ironstreak.muted', '0');
     $('#muteBtn').textContent = '🔊';
+    setAudioSession('playback');
     S = { steps: buildSteps(), idx: 0, started: Date.now(), paused: false, left: 0, endAt: 0, lastBeep: null, timer: null };
     $('#segs').innerHTML = S.steps.map(() => '<i></i>').join('');
     $('#pauseBtn').textContent = 'Pause';
@@ -397,6 +404,7 @@
     S = null;
     $('#session').hidden = true;
     releaseAwake();
+    setAudioSession('auto');
     toast('Not counted. Finish the full session to keep your streak.');
   }
 
@@ -411,6 +419,7 @@
     S = null;
     $('#session').hidden = true;
     releaseAwake();
+    setAudioSession('auto');
 
     const s = stats();
     $('#doneStreak').textContent = s.cur;
