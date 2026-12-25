@@ -311,6 +311,8 @@
     const st = S.steps[S.idx];
     S.endAt = Date.now() + st.dur * 1000;
     S.lastBeep = null;
+    S.half = false;
+    S.near = false;
     S.paused = false;
     $('#pauseBtn').textContent = 'Pause';
     tone(st.kind === 'rest' ? 440 : 880, 0.18, 0.25);
@@ -364,6 +366,33 @@
     $('#sSecs').textContent = Math.max(0, Math.ceil(leftMs / 1000));
   }
 
+  // Encouragement: spoken lines and a short upbeat chime during each move (muted with the sound toggle).
+  const CHEERS = [
+    'Keep going, you got this!',
+    'Strong! Every rep counts.',
+    'Breathe and push!',
+    'Great work, stay tight!',
+    'Look at you go!',
+    'Power through!'
+  ];
+  function say(text) {
+    if (muted || !('speechSynthesis' in window)) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 1.05;
+      u.volume = 1;
+      speechSynthesis.speak(u);
+    } catch (e) { /* speech not available */ }
+  }
+  function cheer() {
+    tone(660, 0.1, 0.18);
+    setTimeout(() => tone(880, 0.1, 0.18), 110);
+    setTimeout(() => tone(1100, 0.16, 0.18), 220);
+    setTimeout(() => say(CHEERS[Math.floor(Math.random() * CHEERS.length)]), 350);
+  }
+
   function tick() {
     if (!S || S.paused) return;
     const left = S.endAt - Date.now();
@@ -373,6 +402,12 @@
       if (done.kind === 'work' || done.kind === 'warm') bell(740, 0.4);
       advance();
       return;
+    }
+    // Halfway through an exercise: cheer. Last 10 seconds: "Almost there!"
+    if (S.steps[S.idx].kind === 'work' || S.steps[S.idx].kind === 'warm') {
+      const total = S.steps[S.idx].dur * 1000;
+      if (!S.half && left <= total / 2) { S.half = true; cheer(); }
+      if (!S.near && left <= 10000) { S.near = true; say('Almost there!'); }
     }
     const sec = Math.ceil(left / 1000);
     if (sec <= 3 && sec !== S.lastBeep) { S.lastBeep = sec; tone(660, 0.12, 0.2); }
