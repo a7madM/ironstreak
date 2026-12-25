@@ -224,6 +224,33 @@
     return steps;
   }
 
+  // Bell synthesised in the browser: a fundamental plus inharmonic overtones that decay at
+  // different rates, which is what makes it sound like a struck bell instead of a beep.
+  function bell(base = 880, vol = 0.35) {
+    if (muted) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      const t0 = AC.currentTime;
+      const master = AC.createGain();
+      master.gain.value = vol;
+      master.connect(AC.destination);
+      // [frequency ratio, loudness, seconds until silent]
+      [[1, 1, 2.4], [2.0, 0.45, 1.8], [2.76, 0.3, 1.3], [5.4, 0.15, 0.8], [6.9, 0.08, 0.5]].forEach(([ratio, amp, decay]) => {
+        const o = AC.createOscillator();
+        const g = AC.createGain();
+        o.type = 'sine';
+        o.frequency.value = base * ratio;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(amp, t0 + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
+        o.connect(g).connect(master);
+        o.start(t0);
+        o.stop(t0 + decay + 0.05);
+      });
+    } catch (e) { /* audio not available */ }
+  }
+
   function tone(freq, dur = 0.18, vol = 0.2) {
     if (muted) return;
     try {
@@ -333,7 +360,13 @@
   function tick() {
     if (!S || S.paused) return;
     const left = S.endAt - Date.now();
-    if (left <= 0) { advance(); return; }
+    if (left <= 0) {
+      // The exercise timer ran out: ring the bell. Rest and get-ready end silently.
+      const done = S.steps[S.idx];
+      if (done.kind === 'work' || done.kind === 'warm') bell(740, 0.4);
+      advance();
+      return;
+    }
     const sec = Math.ceil(left / 1000);
     if (sec <= 3 && sec !== S.lastBeep) { S.lastBeep = sec; tone(660, 0.12, 0.2); }
     renderTick(left);
@@ -372,8 +405,9 @@
     const mins = Math.round((Date.now() - S.started) / 6000) / 10;
     data.sessions.push({ id: Date.now(), date: dayKey(), workout: 'DAILY', minutes: Math.max(0.1, mins) });
     save();
-    tone(988, 0.25, 0.25);
-    setTimeout(() => tone(1319, 0.35, 0.25), 220);
+    bell(988, 0.4);
+    setTimeout(() => bell(1319, 0.4), 350);
+    setTimeout(() => bell(1568, 0.4), 700);
     S = null;
     $('#session').hidden = true;
     releaseAwake();
@@ -399,6 +433,11 @@
   }
 
   // ---------- Events ----------
+  // Short tick on every button press, so taps feel responsive (muted with the sound toggle).
+  document.addEventListener('click', e => {
+    if (e.target.closest('button')) tone(1600, 0.03, 0.05);
+  }, true);
+
   $$('.tabs button').forEach(btn => btn.addEventListener('click', () => {
     $$('.tabs button').forEach(b => b.classList.toggle('active', b === btn));
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + btn.dataset.view));
