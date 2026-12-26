@@ -22,7 +22,7 @@ A 9-minute daily training app for a kettlebell and two dumbbells. Built for bell
 
 ## The daily workout
 
-Start with a 50-second warm-up of jumping jacks (or jogging on the spot), then do the seven moves, one round each. Each move gets a 5-second get-ready countdown first.
+Start with a 50-second warm-up of jumping jacks (or jogging on the spot), then do the eight moves, one round each. Each move gets a 5-second get-ready countdown first.
 
 | # | Move | Load | Targets |
 |---|------|------|---------|
@@ -32,7 +32,8 @@ Start with a 50-second warm-up of jumping jacks (or jogging on the spot), then d
 | 4 | Overhead triceps extension | 4 kg | Triceps |
 | 5 | Dumbbell hammer curl | 2 × 4 kg | Hands, forearms, arms |
 | 6 | Kettlebell sit-up | 8 kg | Belly, core |
-| 7 | Mountain climbers | Bodyweight | Belly, cardio |
+| 7 | Bicycle crunches | Bodyweight | Belly, obliques |
+| 8 | Mountain climbers | Bodyweight | Belly, cardio |
 
 Each move has numbered steps, a common mistake to avoid, an animated figure, and a link to a form guide on YouTube.
 

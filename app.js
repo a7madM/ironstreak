@@ -20,6 +20,7 @@
       { name: 'Dumbbell Hammer Curl', load: '2 × 4 kg', tag: 'Hands · forearms · arms', dur: 60 },
       { name: 'Overhead Triceps Extension', load: '1 × 4 kg, both hands', tag: 'Triceps', dur: 60 },
       { name: 'Kettlebell Sit-Up', load: '8 kg kettlebell overhead', tag: 'Belly · core', dur: 40 },
+      { name: 'Bicycle Crunches', load: 'Bodyweight', tag: 'Belly · obliques', dur: 40 },
       { name: 'Mountain Climbers', load: 'Bodyweight', tag: 'Belly · cardio', dur: 25 }
     ]
   };
@@ -133,7 +134,7 @@
         `<a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Watch a form guide on YouTube</a>` +
         `</div></li>`;
     }).join('');
-    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 6 MIN' : 'START 9-MIN WORKOUT';
+    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 10 MIN' : 'START 10-MIN WORKOUT';
   }
 
   function renderProgress() {
