@@ -73,6 +73,28 @@
       A: P([100, 34], [100, 60], [118, 44], [98, 22], [100, 112], [100, 146], [100, 180], [108, 146], [114, 180]),
       B: P([100, 34], [100, 60], [118, 44], [124, 6], [100, 112], [100, 146], [100, 180], [108, 146], [114, 180])
     },
+    'Push-Ups': {
+      prop: null, hl: ['arm', 'core'],
+      steps: [
+        'Hands on the floor slightly wider than shoulders, body in one straight line.',
+        'Lower your chest toward the floor, elbows angled back about 45 degrees.',
+        'Push back up until your arms are straight. Too hard? Put your knees down.'
+      ],
+      avoid: 'Hips sagging, or elbows flaring straight out to the sides.',
+      A: P([174, 106], [150, 120], [152, 150], [152, 180], [100, 145], [70, 161], [39, 176], [72, 163], [43, 176]),
+      B: P([185, 146], [162, 158], [132, 158], [152, 180], [106, 166], [73, 171], [39, 176], [75, 173], [43, 176])
+    },
+    'Superman': {
+      prop: null, hl: ['core', 'leg'],
+      steps: [
+        'Lie face down, arms stretched out in front, legs straight.',
+        'Lift your arms, chest and legs off the floor together. Squeeze your back and glutes.',
+        'Hold 2 seconds, then lower slowly.'
+      ],
+      avoid: 'Cranking your neck up, or jerking to get higher. Look at the floor.',
+      A: P([150, 164], [128, 170], [156, 174], [186, 175], [88, 172], [58, 174], [24, 176], [60, 172], [28, 174]),
+      B: P([148, 138], [128, 150], [156, 142], [184, 132], [88, 172], [58, 162], [26, 148], [60, 160], [30, 146])
+    },
     'Mountain Climbers': {
       prop: null, hl: ['core', 'leg'],
       steps: [

@@ -9,24 +9,26 @@
   const RING_R = 96;
   const RING_C = 2 * Math.PI * RING_R;
 
-  // One fixed daily workout: 1 round, 5 moves ≈ 9 minutes (5×40s work + 4×20s rest).
+  // One fixed daily workout: warm-up + 10 moves, 1 round ≈ 12 minutes.
   const DAILY = {
     name: 'Full Body Circuit',
     warmup: { name: 'Jumping Jacks', load: '50 seconds', tag: 'Warm-up', dur: 50 },
     items: [
       { name: 'Kettlebell Swing', load: '8 kg kettlebell', tag: 'Belly · hips · cardio', dur: 40 },
       { name: 'Goblet Squat', load: '8 kg kettlebell at chest', tag: 'Legs · glutes', dur: 40 },
+      { name: 'Push-Ups', load: 'Bodyweight', tag: 'Chest · shoulders · triceps', dur: 40 },
       { name: 'Dumbbell Bicep Curl', load: '2 × 4 kg', tag: 'Biceps', dur: 60 },
       { name: 'Dumbbell Hammer Curl', load: '2 × 4 kg', tag: 'Hands · forearms · arms', dur: 60 },
       { name: 'Overhead Triceps Extension', load: '1 × 4 kg, both hands', tag: 'Triceps', dur: 60 },
       { name: 'Kettlebell Sit-Up', load: '8 kg kettlebell overhead', tag: 'Belly · core', dur: 40 },
       { name: 'Bicycle Crunches', load: 'Bodyweight', tag: 'Belly · obliques', dur: 40 },
+      { name: 'Superman', load: 'Bodyweight', tag: 'Back · glutes', dur: 40 },
       { name: 'Mountain Climbers', load: 'Bodyweight', tag: 'Belly · cardio', dur: 25 }
     ]
   };
 
   const MOTTOS = [
-    'Nine minutes. That is all it takes to show up today.',
+    'Twelve minutes. That is all it takes to show up today.',
     'Your future self is watching. Don\'t keep them waiting.',
     'Swing the bell, own the day.',
     'Consistency beats intensity. Every single day.',
@@ -134,7 +136,7 @@
         `<a class="yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Watch a form guide on YouTube</a>` +
         `</div></li>`;
     }).join('');
-    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 10 MIN' : 'START 10-MIN WORKOUT';
+    $('#startBtn').textContent = s.doneToday ? 'GO AGAIN · 12 MIN' : 'START 12-MIN WORKOUT';
   }
 
   function renderProgress() {
@@ -208,7 +210,7 @@
   function renderAll() { renderToday(); renderProgress(); renderBody(); }
 
   // ---------- Workout session ----------
-  // 5 work steps with a rest between each: 5×40s + 4×20s = 4 min 40 s.
+  // Warm-up, then each move with a get-ready countdown and a rest between moves.
   function buildSteps() {
     const items = DAILY.items;
     const steps = [
